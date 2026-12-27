@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {nodes,edges} from './dist/data.mjs';
+import {lessons,completeIds} from './dist/lessons.mjs';
+import {paths,orderPath,prerequisites,nextLesson} from './dist/learning-path.mjs';
+import {teaching,glossary} from './dist/teaching.mjs';
+import {practice,allPractices} from './dist/practice.mjs';
+import {simulators} from './dist/simulators.mjs';
+import {spatialViews} from './dist/simulators-v3.mjs';
+import {world,projectPoint} from './dist/space-graph.mjs';
+import {runnable} from './dist/runnable.mjs';
+import {mergeRecords,encodeRecords} from './dist/records.mjs';
+const bank=allPractices(lessons),topics=nodes.filter(n=>n.kind==='topic');
+assert.equal(topics.length,138);assert.equal(completeIds.length,145);assert(topics.every(n=>lessons[n.id]));
+for(const key of Object.keys(paths)){const order=orderPath(key),seen=new Set();for(const id of order){assert(lessons[id],id);assert(prerequisites(id).every(x=>seen.has(x)),id);assert.equal(nextLesson(key,seen),id);seen.add(id)}assert.equal(nextLesson(key,seen),null)}
+for(const [id,q] of Object.entries(bank)){assert(lessons[q.lesson]);assert(q.correct>=0&&q.correct<q.options.length);assert(q.explanation);if(q.why)assert.equal(q.why.length,q.options.length)}
+for(const g of glossary)assert(lessons[g.target],g.target);
+for(const id of Object.keys(teaching))assert(lessons[id],id);
+assert.equal(world.size,nodes.length);for(const n of nodes)assert(world.has(n.id));
+const cam={target:{x:0,y:0,z:0},yaw:0,pitch:0,distance:1140,panX:0,panY:0};
+assert.notEqual(projectPoint(world.get('co'),cam,800,600).x,projectPoint(world.get('co'),{...cam,yaw:.7},800,600).x);
+const last=(id,v)=>simulators[id].build(v).at(-1).state;
+assert.equal(last('pipeline',{n:'5',stall:'0'}).cycle,9);
+assert.equal(last('pipeline',{n:'5',stall:'1'}).cycle,10);
+assert.equal(last('pipeline',{n:'1',stall:'1'}).done,1);
+assert.deepEqual(last('selection',{values:'3,1,-1,3'}).a,[-1,1,3,3]);
+assert.equal(last('binary-num',{value:'0'}).bits.join(''),'0');
+assert.equal(last('binary-num',{value:'255'}).bits.join(''),'11111111');
+for(const [id,render] of Object.entries(spatialViews))for(const f of simulators[id].build(Object.fromEntries(simulators[id].fields.map(x=>[x.key,x.value]))))assert(render(f.state).includes('<svg'));
+for(const [id,code] of Object.entries(runnable))assert.equal(code.trim(),readFileSync('examples/'+id+'.cpp','utf8').trim(),id);
+const prev={favorites:new Set(['pointer']),learned:new Set(['pointer']),seen:new Set(['pointer']),quizAnswers:{},wrong:{},theme:'light'};
+const old={format:'cs-atlas-learning',schema:1,favorites:['binary'],learned:['binary'],quizAnswers:{}};
+assert(mergeRecords(old,prev,completeIds,bank).seen.has('binary'));
+const q=bank['pointer~1'];const wrong={['pointer~1']:{answer:(q.correct+1)%q.options.length,count:2,last:10,resolved:false}};
+const data={...prev,wrong,seen:new Set(['pointer','cache'])};
+const restored=mergeRecords(encodeRecords(data,'3.0.0'),prev,completeIds,bank);
+assert.equal(restored.wrong['pointer~1'].count,2);assert(restored.seen.has('cache'));
+console.log('V3 validation:',topics.length,'topics;',completeIds.length,'lessons;',Object.keys(teaching).length,'deepened lessons;',Object.keys(practice).length,'three-part practice sets;',Object.keys(bank).length,'questions;',Object.keys(simulators).length,'simulators;',Object.keys(runnable).length,'full code examples; paths, projection, frame render and records validated.');

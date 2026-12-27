@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Node and local files
+node_modules/
+.env
+.env.*
+*.log

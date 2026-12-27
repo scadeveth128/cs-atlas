@@ -1,0 +1,10 @@
+import {v31SimContent} from './simulators-v31.mjs';
+import {v3SimContent} from './simulators-v3.mjs';
+import {legacyContent} from './legacy-content.mjs';
+import {labContent} from './lab-content.mjs';
+import {newLessons} from './new-lessons.mjs';
+import {concepts} from './concepts.mjs';
+import {depth} from './depth.mjs';
+import {questions} from './questions.mjs';
+export const lessons=Object.fromEntries(Object.entries({...concepts,...newLessons,...legacyContent,...labContent}).map(([id,l])=>[id,{...l,...depth[id],...v3SimContent[id],...v31SimContent[id],exercise:questions[id],codeKind:v31SimContent[id]?.codeKind||v3SimContent[id]?.codeKind||l.codeKind||(id==='tcp'?'协议教学伪代码':['cache','virtual','complexity'].includes(id)?'教学模型 / C++ 片段':'C++ 示意片段')}]));
+export const completeIds=Object.keys(lessons);
