@@ -1,16 +1,21 @@
 {
-  "version": "3.2.0",
-  "release": "3.2.0-fb6b7a563f",
+  "version": "3.3.0",
+  "release": "3.3.0-c2c8ace56f",
   "assets": [
     {
       "path": "app-shell.txt",
-      "bytes": 6574,
-      "sha256": "2ac423abc016b136ba51e0a3dc05a65ed6c54963827daf573d04e45a34709c6b"
+      "bytes": 6685,
+      "sha256": "9ceb0866c34b086897ee7c5ebbb7a9995e78ba86506f6e417adbdc417e236999"
     },
     {
       "path": "app.mjs",
-      "bytes": 75329,
-      "sha256": "e18018e35992c609330c5752dac042b757ddf0786e4c330a5e045dce54cecacd"
+      "bytes": 76429,
+      "sha256": "207745aa9819ffe7dd5a7c5afa666ce40611bba68c3407816658a841428bc791"
+    },
+    {
+      "path": "avl.mjs",
+      "bytes": 3068,
+      "sha256": "5d7d38d5efe7ac95398afd49f181063fbaeb262a31d079688d3929c94dfa05ec"
     },
     {
       "path": "concept-questions.mjs",
@@ -24,8 +29,8 @@
     },
     {
       "path": "data.mjs",
-      "bytes": 18995,
-      "sha256": "9f292e5b9769c3afccd9dadc9162462fcdbe40111a5316877778174d004c5378"
+      "bytes": 19021,
+      "sha256": "7518299cf4114cec603aca096bbbc054246e362c9fc83b6d411e96a25fe0dbf0"
     },
     {
       "path": "depth.mjs",
@@ -54,13 +59,13 @@
     },
     {
       "path": "lab-content.mjs",
-      "bytes": 21907,
-      "sha256": "565db07e61bc17568fc23ebccb90b99dff56c870d5da529cfa8698e50428877f"
+      "bytes": 23151,
+      "sha256": "f1a58bb06962f978141823ebecba6731c1c02c18395f9bd05918ac038962a3a9"
     },
     {
       "path": "learning-path.mjs",
-      "bytes": 3149,
-      "sha256": "c6320ab79a8edb16f45e0736a4fe20f818cf70ec35cfb545088a1171cb63475e"
+      "bytes": 3237,
+      "sha256": "e5bdf6e4446f03fb82224925be6f292179123ac9b83f358c56fcd7a91629c8af"
     },
     {
       "path": "legacy-content.mjs",
@@ -74,8 +79,8 @@
     },
     {
       "path": "lessons.mjs",
-      "bytes": 841,
-      "sha256": "ca7c77c6a553a06164e8159f383d40bee531e1f4d3350611f408e1e1e6a81cb1"
+      "bytes": 2324,
+      "sha256": "aae7f9fa7c9f4cd99346d67b635765cac29eca8fc85b8a82097ea4bb3e8f1f8a"
     },
     {
       "path": "manifest.webmanifest",
@@ -99,13 +104,13 @@
     },
     {
       "path": "practice.mjs",
-      "bytes": 13311,
-      "sha256": "631238f25746de9de06d11b407892bd51eaebe71e31d523c4919535d3f6bb1da"
+      "bytes": 13830,
+      "sha256": "4b2ccbe9301d3a5d47720ab663a3d73949e2e720278222a60eaedb93261a41a1"
     },
     {
       "path": "questions.mjs",
-      "bytes": 2916,
-      "sha256": "f12c9c12d6658f0e51833174bd5b802a7073e446169d44745583a6d71e9d1a05"
+      "bytes": 3158,
+      "sha256": "c60f7dd6cf6a9270e545d4e37f1915d6e1abef7b36eb859dc4a7b4ba8bd9e34f"
     },
     {
       "path": "records.mjs",
@@ -114,8 +119,8 @@
     },
     {
       "path": "runnable.mjs",
-      "bytes": 22358,
-      "sha256": "733f1ff0e12cef4166fbe98e2590dad05257ab52805c7039facb89dcb6fa2412"
+      "bytes": 32894,
+      "sha256": "93a81780980e7188039efcd9a5ab3269afd89f2ef720ef1a8d8ca4b24aed970b"
     },
     {
       "path": "simulators-extra.mjs",
@@ -134,28 +139,43 @@
     },
     {
       "path": "simulators.mjs",
-      "bytes": 21441,
-      "sha256": "b92bade186d2356cd0b3c344cf68c55f8288bf155fa6d36385dd8869794a5dae"
+      "bytes": 21753,
+      "sha256": "9701fe1923c65ffab0c5a474988877bf9f24f633a98a99d73569c79a9755d106"
+    },
+    {
+      "path": "simulators33.mjs",
+      "bytes": 2235,
+      "sha256": "74f01e5dd1175bc8c67c50f3575bd6fe801b993530ae2833efd31c1d9aa64cd2"
+    },
+    {
+      "path": "sorts.mjs",
+      "bytes": 5163,
+      "sha256": "d83db048a715fcf48f380f2e85362539885a23731131f48385df1f0915d79673"
     },
     {
       "path": "space-graph.mjs",
-      "bytes": 7984,
-      "sha256": "159eca656cda1ff3eb2e140897d85f8346fb685902eeb6587206050859a10ac5"
+      "bytes": 8215,
+      "sha256": "25a73c24ced4b6736d40429de33a1339ef38c269301e9e6c0694d8d59c0193d2"
     },
     {
       "path": "style.css",
-      "bytes": 60124,
-      "sha256": "2241f35fdc06a87b80542d43b844749b3bbfd4744f1c9154318f1fdd2a38e381"
+      "bytes": 60729,
+      "sha256": "cbb2c07e4e49aca20088b5e02b6c68e00923c222fc41f311d5cf1fafaeb74599"
     },
     {
       "path": "teaching.mjs",
-      "bytes": 24243,
-      "sha256": "2288735f58829f928a0ccdde4a92036ab1d095398d0b8541a35bdbe7419f1537"
+      "bytes": 24595,
+      "sha256": "54b445fdd375d2bb620abb72a98334a79b55b689ab83f26c79016372a502b72a"
     },
     {
       "path": "textbook/algorithms.mjs",
       "bytes": 31787,
       "sha256": "9b932f23c4935cc7ff0e0b222436d5e4092cbb1bfcc3f0c7f1c9ee69116e8790"
+    },
+    {
+      "path": "textbook/batch33.mjs",
+      "bytes": 11772,
+      "sha256": "e44f8e195d016443e5b695b429c6087b169c65eda4569d637c4c50793fb12fed"
     },
     {
       "path": "textbook/blocks.mjs",
@@ -173,6 +193,11 @@
       "sha256": "f0072a249a783e6df31e174d179e51f8b0a407d31920b0881aee30f60bbf1e18"
     },
     {
+      "path": "textbook/choices.mjs",
+      "bytes": 13380,
+      "sha256": "52e003e35a824d5d626ad0529cbdc8ea094be7f50626a5f02b520668fafcb305"
+    },
+    {
       "path": "textbook/cpp.mjs",
       "bytes": 34134,
       "sha256": "316d00a68be9cbe7c66c721efa227dd99c001071ef71bb2a952667fba5a7e5b2"
@@ -188,14 +213,39 @@
       "sha256": "d2f60628e251e3d7b15e5f19e55978cee43df940361cddc9d0c0e841e9badd8c"
     },
     {
+      "path": "textbook/foundations33.mjs",
+      "bytes": 12418,
+      "sha256": "e4cf382fb4665cf04a06c961f651bb81216efb3827f509e2b924dfdf21cb3f9d"
+    },
+    {
       "path": "textbook/index.mjs",
-      "bytes": 655,
-      "sha256": "0ed793a18ed4e64fb1e85bd16e07591e9a4a99f2b9b2a4c6139d06faa2517edc"
+      "bytes": 1061,
+      "sha256": "90defcd9d683289f55a6b6faf3bf2d6b2c8f564c6681a6b6f0057f9434e3d842"
+    },
+    {
+      "path": "textbook/mechanisms.mjs",
+      "bytes": 12409,
+      "sha256": "7a6ab30c7ed19a0397129129d8c935d5fc63289519b909a39195135edd65fa89"
     },
     {
       "path": "textbook/objects.mjs",
       "bytes": 23743,
       "sha256": "2efe2d1da92558280f272a3bccedb37eabea3b4126a3c2cff868c6866649ffed"
+    },
+    {
+      "path": "textbook/order.mjs",
+      "bytes": 10676,
+      "sha256": "87794bda5fac31f66880f8b7732461f15df70c3d538dd65e73d703ff9cb67bf8"
+    },
+    {
+      "path": "textbook/questions33.mjs",
+      "bytes": 9687,
+      "sha256": "eeacc54d061275e13b6accdbddaf1eaf9424e581033ae80efbf6e92f4287c7dd"
+    },
+    {
+      "path": "textbook/save-example.mjs",
+      "bytes": 3231,
+      "sha256": "5efcbad2b39a5cc28e5e043ef1763f82a74a73756e3c9859e96a05374115febc"
     },
     {
       "path": "textbook/search.mjs",
@@ -210,8 +260,8 @@
     {
       "path": "version.mjs",
       "bytes": 75,
-      "sha256": "7a399391186f2bf1857f29ad6f96a8450a9b5f66ec2a2336662e1c571d85ae83"
+      "sha256": "aa0539dbc799799cfd4540a3fcc93671d3a7c87e0f43972220a2517ede6b348f"
     }
   ],
-  "totalBytes": 674222
+  "totalBytes": 775516
 }

@@ -38,7 +38,10 @@ let saved=getStore();let favorites=new Set(Array.isArray(saved.favorites)?saved.
 let theme=saved.theme==='dark'?'dark':'light',seen=new Set([...(saved.seen||[]),...learned]),wrong=saved.wrong&&typeof saved.wrong==='object'?saved.wrong:{},motion=saved.motion??matchMedia('(prefers-reduced-motion: reduce)').matches,graphMode=saved.graphMode==='2d'?'2d':'3d',routeKey=saved.routeKey||'cpp',mistakeDomain='all',mistakeType='all',mistakeFilter='open',studyHistory=[];
 const bank=allPractices(lessons);
 function setMotion(){document.documentElement.dataset.motion=motion?'reduced':'full';$('#motion-toggle').classList.toggle('active',motion);$('#motion-toggle').setAttribute('aria-pressed',String(motion))}
-function persist(){try{localStorage.setItem('cs-atlas-v1',JSON.stringify({favorites:[...favorites],learned:[...learned],quizAnswers,theme,seen:[...seen],wrong,motion,graphMode,routeKey}));return true}catch{toast('浏览器本地存储不可用，进度暂时只保存在本次会话。');return false}}
+let flipX=saved.flipX===true,flipY=saved.flipY===true;
+function applyAxes(){Object.assign($('#space-canvas').dataset,{flipX,flipY})}
+applyAxes();
+function persist(){try{localStorage.setItem('cs-atlas-v1',JSON.stringify({favorites:[...favorites],learned:[...learned],quizAnswers,theme,seen:[...seen],wrong,motion,graphMode,routeKey,flipX,flipY}));return true}catch{toast('浏览器本地存储不可用，进度暂时只保存在本次会话。');return false}}
 function setTheme(){document.documentElement.dataset.theme=theme;$('#theme').innerHTML=icon(theme==='dark'?'sun':'moon');$('#theme').title=theme==='dark'?'切换浅色模式':'切换深色模式'}
 iconsIn();setTheme();setMotion();
 let studyId='pointer',selected=null,view='graph',panelTab='explain',labId='binary',showLinks=true,expanded=new Set(domains.map(d=>d.id)),outlineExpanded=new Set(['ds']),positions=new Map(),visible=[],visibleEdges=[],visibleMap=new Map(),transform={x:0,y:0,k:1},fitScale=1,simSession=null,toastTimer=null,modalMode=null;
@@ -311,7 +314,7 @@ function renderLab(){
  mountSimulator($('#lab-sim'),l,$('#lab-code'));$('#lab-main').scrollTop=0;
 }
 function resultRow(id){let n=byId[id],l=lessons[id],lab=!n,ready=topicReady(id),name=n?.name||l?.title||labName(id);return '<button class="result-row" data-result="'+id+'" style="--d:'+colorOf(n)+'"><span class="result-icon">'+icon(lab?'flask':n.kind==='topic'?'book':n.kind==='domain'?domainIcon[n.domain]:'layers')+'</span><span class="result-text"><b>'+escape(name)+'</b><small>'+escape(lab?'算法实验室':n.kind==='domain'?'知识领域':n.kind==='chapter'?cName(n):cName(n)+' / '+byId[n.parent]?.name)+(ready?' · '+depthLabel(id):'')+'</small></span>'+(lab||n?.kind==='topic'?statusChip(id):'')+icon('chevron')+'</button>'}
-const aliases={pointer:'pointer 指针 地址 解引用 memory',linked:'linked list 链表',cache:'cache 高速缓存 局部性',virtual:'virtual memory 虚拟 内存 分页 地址转换',tcp:'tcp handshake 三次握手 传输',binary:'binary search 二分 查找',bubble:'bubble sort 冒泡 排序',bfs:'bfs breadth first search 广度 搜索 图',dfs:'dfs depth first search 深度优先',dp:'dp dynamic programming 动态规划','two-pointer':'two pointer 双指针','sequential-search':'enumeration 枚举 线性扫描',complexity:'complexity 复杂度 大O 时间 空间',cpp:'cpp c++ c plus plus 现代',ds:'data structures',co:'computer organization',os:'operating systems',net:'computer networks'};
+const aliases={knapsack:'0/1 背包 01背包 动态规划 knapsack',avl:'AVL 平衡二叉树 旋转',quick:'quick sort 快排 快速排序',heap:'heap 堆排序 最大堆 优先队列',mst:'最小生成树 Kruskal 克鲁斯卡尔',pointer:'pointer 指针 地址 解引用 memory',linked:'linked list 链表',cache:'cache 高速缓存 局部性',virtual:'virtual memory 虚拟 内存 分页 地址转换',tcp:'tcp handshake 三次握手 传输',binary:'binary search 二分 查找',bubble:'bubble sort 冒泡 排序',bfs:'bfs breadth first search 广度 搜索 图',dfs:'dfs depth first search 深度优先',dp:'dp dynamic programming 动态规划','two-pointer':'two pointer 双指针','sequential-search':'enumeration 枚举 线性扫描',complexity:'complexity 复杂度 大O 时间 空间',cpp:'cpp c++ c plus plus 现代',ds:'data structures',co:'computer organization',os:'operating systems',net:'computer networks'};
 function searchResults(q){
  let norm=q.trim().toLowerCase(),all=nodes.filter(n=>n.kind!=='root').map(n=>n.id).concat([...new Set(labCategories.flatMap(c=>c.items.map(i=>i[0])))].filter(id=>!byId[id]));
  if(!norm)return preferred.concat(['ds','co','os','net','cpp']);
@@ -320,6 +323,11 @@ function searchResults(q){
 }
 function showModal(mode){
  modalMode=mode;const modal=$('#modal');modal.classList.remove('hidden');
+ if(mode==='axes'){
+ modal.innerHTML='<div class="modal-panel"><div class="modal-head"><strong>三维拖动方向</strong><button class="icon-btn" id="modal-close" aria-label="关闭">'+icon('close')+'</button></div><div class="modal-content axes"><p>默认让近处节点跟手。反转只影响旋转，缩放和平移不变。</p><label><input type="checkbox" id="flip-x"> 水平反转</label><label><input type="checkbox" id="flip-y"> 垂直反转</label></div></div>';
+ const x=$('#flip-x'),y=$('#flip-y');x.checked=flipX;y.checked=flipY;
+ x.onchange=y.onchange=()=>{flipX=x.checked;flipY=y.checked;applyAxes();persist()};x.focus();return;
+ }
  if(mode==='search'){
  modal.innerHTML='<div class="modal-panel"><div class="modal-head">'+icon('search')+'<input id="search-input" placeholder="搜索知识点、章节、算法..." aria-label="搜索知识点" autocomplete="off"><button class="icon-btn" id="modal-close" aria-label="关闭">'+icon('close')+'</button></div><div class="modal-content" id="search-results"></div></div>';
  let input=$('#search-input'),render=()=>{let q=input.value,res=searchResults(q);$('#search-results').innerHTML='<div class="modal-sub">'+(q?'搜索结果 · '+res.length+' 项':'推荐探索')+'</div>'+(res.length?res.map(resultRow).join(''):'<div class="modal-empty">没有匹配项。尝试「指针」「Cache」「TCP」或「算法」。</div>')};
@@ -418,6 +426,7 @@ document.addEventListener('click',e=>{
  if(d.quizAnswer){const q=bank[d.quizAnswer],a=Number(d.answer);if(!q)return;quizAnswers[d.quizAnswer]=a;if(a!==q.correct){wrong[d.quizAnswer]={answer:a,count:(wrong[d.quizAnswer]?.count||0)+1,last:Date.now(),resolved:false}}else if(wrong[d.quizAnswer]){wrong[d.quizAnswer]={...wrong[d.quizAnswer],resolved:true,last:Date.now()}}seen.add(q.lesson);persist();let box=button.closest('.quiz');if(box)box.outerHTML=quizCard(d.quizAnswer);if(view==='wrong'&&a===q.correct){const card=document.getElementById('review-'+d.quizAnswer)?.closest('.wrong-card'),chip=card?.querySelector('.wrong-top .status-chip');if(chip){chip.textContent='已订正';chip.className='status-chip ready'}const total=$('#wrong-main .route-total');if(total)total.textContent=Object.values(wrong).filter(r=>!r.resolved).length+' 道待订正';toast('已订正；可切换筛选查看')}return}
  if(d.copy||d.copyRun||d.copyBlock){let code=d.copyRun?runnable[d.copyRun]:d.copyBlock?[...document.getElementById(d.copyBlock).querySelectorAll('.code-line > span:last-child')].map(n=>n.textContent).join('\n'):lessons[d.copy]?.code;if(code){navigator.clipboard?.writeText(code).then(()=>toast('代码已复制')).catch(()=>toast('无法自动复制，请选中代码手动复制'))}return}
  switch(id){
+ case 'direction':showModal('axes');break;
  case 'mode-3d':setGraphMode('3d');break;
  case 'mode-2d':setGraphMode('2d');break;
  case 'motion-toggle':motion=!motion;setMotion();persist();toast(motion?'已减少动态效果':'已恢复动态效果');break;
@@ -451,7 +460,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();showModal('search')}else if(e.key==='Escape'){if(modalMode)closeModal();else if(view==='graph'&&selected){selected=null;renderGraph();renderOutline();renderInspector()}}});
 document.addEventListener('change',e=>{if(e.target.id==='mistake-domain'){mistakeDomain=e.target.value;renderWrong()}if(e.target.id==='mistake-type'){mistakeType=e.target.value;renderWrong()}if(e.target.id==='mistake-filter'){mistakeFilter=e.target.value;renderWrong()}});
-function setGraphMode(mode){if(mode==='3d'&&!space?.available){mode='2d';toast('空间视图不可用，已切换二维图谱')}graphMode=mode;$('#space-canvas').hidden=mode!=='3d';graphSvg.classList.toggle('hidden',mode==='3d');$('#minimap').classList.toggle('hidden',mode==='3d');$('#mode-3d').classList.toggle('active',mode==='3d');$('#mode-2d').classList.toggle('active',mode==='2d');$('.canvas-hint').innerHTML='<span class="hint-dot"></span> '+(mode==='3d'?'拖动旋转 · 滚轮 / 双指缩放 · Shift / 双指平移':'拖动画布 · 滚轮 / 双指缩放');persist();renderGraph();if(mode==='2d')requestAnimationFrame(()=>fitGraph(false));else if(selected)space.focus(selected)}
+function setGraphMode(mode){if(mode==='3d'&&!space?.available){mode='2d';toast('空间视图不可用，已切换二维图谱')}graphMode=mode;$('#direction').hidden=mode!=='3d';$('#space-canvas').hidden=mode!=='3d';graphSvg.classList.toggle('hidden',mode==='3d');$('#minimap').classList.toggle('hidden',mode==='3d');$('#mode-3d').classList.toggle('active',mode==='3d');$('#mode-2d').classList.toggle('active',mode==='2d');$('.canvas-hint').innerHTML='<span class="hint-dot"></span> '+(mode==='3d'?'拖动旋转 · 滚轮 / 双指缩放 · Shift / 双指平移':'拖动画布 · 滚轮 / 双指缩放');persist();renderGraph();if(mode==='2d')requestAnimationFrame(()=>fitGraph(false));else if(selected)space.focus(selected)}
 space=createSpaceGraph($('#space-canvas'),{select:id=>{if(byId[id].kind==='topic'&&topicReady(id)){openStudy(id);return}if(id==='atlas'){resetOverview();return}if(id===selected&&expanded.has(id)){toggleExpanded(id);return}selectNode(id,{focus:true})},study:openStudy,details:(n,z)=>{$('#graph-status').textContent=n+' 个空间节点 · '+topicCount+' 个知识点';$('#zoom-value').textContent=z+'%'}});
 setGraphMode(graphMode);
 if(window.innerWidth<=1100)$('#graph-view').classList.add('sidebar-collapsed');

@@ -159,3 +159,13 @@
 .program-io>div{margin-bottom:10px}
 .study-article .sim-controls{gap:4px}
 }
+#direction[hidden]{display:none}
+#direction{font-size:19px}
+.axes{padding:18px;line-height:1.7}
+.axes label{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.axes input{width:18px;height:18px}
+.trace33{overflow:auto;width:100%;padding:10px;line-height:1.7;font-size:14px}
+.trace33 table{border-collapse:collapse;margin:8px auto;font-variant-numeric:tabular-nums}
+.trace33 td,.trace33 th{min-width:29px;text-align:center;border:1px solid #8994aa55;padding:4px}
+.trace33 .source{background:#22bf9533;box-shadow:inset 0 0 0 1px #37ac8a}
+.trace33 .dest{background:#4765c9;color:white}

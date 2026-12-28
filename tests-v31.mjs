@@ -10,8 +10,8 @@ import {pointerAddresses,pointerTarget} from './dist/simulators-v31.mjs';
 import {runnable} from './dist/runnable.mjs';
 import {mergeRecords,encodeRecords} from './dist/records.mjs';
 const bank=allPractices(lessons);
-assert.equal(completeIds.length,145);
-assert.equal(deepIds.length,37);
+assert.equal(completeIds.length,146);
+assert.equal(deepIds.length,54);
 assert(children('cpp-memory').every(n=>textbook[n.id]),'full pointer/memory chapter');
 assert.equal(depthLabel('ram'),'基础版 · 待深化');
 for(const [id,l] of Object.entries(textbook)){
@@ -99,4 +99,4 @@ assert(merged.learned.has('reference')&&merged.favorites.has('hash'));
 assert.equal(merged.quizAnswers.hash,1);assert.equal(merged.wrong['pointer~1'].count,1);
 const assets=JSON.parse(readFileSync('dist/asset-manifest.json')).assets.map(a=>a.path);
 for(const path of ['textbook/index.mjs','textbook/cpp.mjs','textbook/algorithms.mjs','textbook/systems.mjs','textbook/feedback.mjs','textbook/blocks.mjs','simulators-v31.mjs'])assert(assets.includes(path),path+' not offline');
-console.log('3.2: 37 reviewed textbook entries, same 145 course IDs; staged exercises, per-option feedback, pointer addresses, five new simulators, hash rehash/tombstone/set equivalence, system calculations, old records and offline manifest verified.');
+console.log('3.3: reviewed textbook entries, 146 course IDs; staged exercises, per-option feedback, pointer addresses, five new simulators, hash rehash/tombstone/set equivalence, system calculations, old records and offline manifest verified.');

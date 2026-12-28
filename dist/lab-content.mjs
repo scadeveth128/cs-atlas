@@ -1,6 +1,18 @@
 // Content and runnable-model declarations; questions are stored separately.
 const L=(id,title,subtitle,intro,definition,principle,example,usage,contrast,exam,tip,code,complexity,strategy,optimization,condition,strategyWhy,codeKind='C++ 函数片段')=>({id,title,subtitle,intro,definition,principle,example,usage,contrast,exam,tip,mistakes:[contrast,tip],code,complexity,strategy,optimization,condition,strategyWhy,simulator:id,codeKind});
 export const labContent=Object.fromEntries([
+L('knapsack','0/1 背包','Knapsack · 有限负重下的装备选择','背包能装 5 格。三件装备各只有一件，重量 2、3、4，收益 3、4、5。单挑最贵的一件会输给哪种搭配？','用 F(i,c) 记录只看前 i 件、重量不超过 c 的最大收益。','逐行加入候选，逐格比较跳过和拿取。','容量 5 时前两件合计 7，第三件单拿仅 5。','离线资源选择与关卡配装','每件只能使用一次，容量可以有余。','两种决策都读上一行。','把当前行当成来源可能重复使用同一件。',
+`std::vector<std::vector<int>> f(n+1, std::vector<int>(W+1));
+for (int i=1; i<=n; ++i) {
+    int w=weight[i-1], v=value[i-1];
+    for (int c=0; c<=W; ++c) {
+        f[i][c]=f[i-1][c]; // 先保留旧方案
+        if (w<=c)
+            f[i][c]=std::max(f[i][c], f[i-1][c-w]+v);
+    }
+}
+return f[n][W];`,'时间 O(n(W+1)) · 空间 O(n(W+1))','动态规划','枚举有 2ⁿ 种取舍。相同的剩余物品和容量对应同一个子问题，存一张表就能复用答案。','重量为正整数、收益独立可加，每件至多一次。','最优解要么没用第 i 件，要么去掉该件后在剩余容量下仍然最优，否则可以换成更好的方案。'),
+
 L('traverse','树的遍历','Tree traversal · 递归访问次序','一棵二叉树有根、左子树和右子树。改变访问根的时机，就得到前序、中序和后序。','前序：根-左-右；中序：左-根-右；后序：左-右-根。空子树直接返回。','递归栈保存当前节点和返回位置。三种遍历均访问每个节点一次，区别仅在输出根的位置；层序则用队列按深度访问。','树 7 的左子 3、右子 9：前序 7,3,9；中序 3,7,9；后序 3,9,7。','表达式求值、目录遍历、二叉搜索树按序输出。','中序有序只对满足二叉搜索树性质的树成立，普通二叉树不保证。','根据前序+中序（键唯一）或后序+中序还原二叉树；前序+后序一般不能唯一确定。','注意先判断空指针；递归深度取决于树高，极端链状树可能为 n。',`void walk(Node* u, Order mode) {
     if (!u) return; // 空子树是递归边界
     if (mode == PRE) visit(u);

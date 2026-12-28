@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 root = Path(__file__).resolve().parent.parent
 target = root / "dist" / "cs-atlas-portable.zip"
-include = ["src","scripts","examples","dist","package.json","README.md","start.cmd","tests.mjs","tests-offline.mjs","tests-v3.mjs","tests-v31.mjs","tests-v32.mjs","tests-cpp.mjs"]
+include = ["src","scripts","examples","dist","package.json","README.md","start.cmd","tests.mjs","tests-offline.mjs","tests-v3.mjs","tests-v31.mjs","tests-v32.mjs","tests-v33.mjs","tests-cpp.mjs"]
 with ZipFile(target,"w",ZIP_DEFLATED) as z:
     for entry in include:
         p = root/entry

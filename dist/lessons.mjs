@@ -1,3 +1,5 @@
+import {avlCode} from './avl.mjs';
+import {algorithms} from './sorts.mjs';
 import {v31SimContent} from './simulators-v31.mjs';
 import {v3SimContent} from './simulators-v3.mjs';
 import {legacyContent} from './legacy-content.mjs';
@@ -7,4 +9,9 @@ import {concepts} from './concepts.mjs';
 import {depth} from './depth.mjs';
 import {questions} from './questions.mjs';
 export const lessons=Object.fromEntries(Object.entries({...concepts,...newLessons,...legacyContent,...labContent}).map(([id,l])=>[id,{...l,...depth[id],...v3SimContent[id],...v31SimContent[id],exercise:questions[id],codeKind:v31SimContent[id]?.codeKind||v3SimContent[id]?.codeKind||l.codeKind||(id==='tcp'?'协议教学伪代码':['cache','virtual','complexity'].includes(id)?'教学模型 / C++ 片段':'C++ 示意片段')}]));
+for(const [id,code] of Object.entries(algorithms))Object.assign(lessons[id],{code,simulator:id,codeKind:"C++17 函数 · 与下方程序一致"});
 export const completeIds=Object.keys(lessons);
+Object.assign(lessons.quick,{subtitle:'分治 · 末项分区',complexity:'随机排列期望 O(n log n) · 最坏 O(n²)',optimization:'反复找最小值每次只能排好一项。先确定基准位置，左右两段从此不必彼此比较。',condition:'适用于可随机访问且不要求稳定的序列。大量重复值优先考虑三路分区。'});
+Object.assign(lessons.heap,{subtitle:'数组与完全二叉树',intro:'反复取最高分时，只修复冠军离开后的一条路径。',complexity:'建堆 O(n) · 最坏 O(n log n) · 额外空间 O(1)',optimization:'每次扫描全部元素选最大要 O(n²)。堆保留子树中的大小关系，取走最大后只修复一条路径。',condition:'适用于需要控制最坏时间与额外空间，且允许同分记录交换的排序。'});
+Object.assign(lessons.insertion,{subtitle:'有序前缀 · 稳定插入',complexity:'最好 O(n) · 最坏 O(n²) · 额外空间 O(1)',optimization:'保留旧榜，只把比新值大的连续后缀右移，遇到首个不大于它的元素就停。',condition:'适合小数组和逆序对很少的数据，严格比较保证稳定。'});
+Object.assign(lessons.avl,{simulator:'avl',code:avlCode,codeKind:'C++17 插入函数 · 旋转见完整代码'});

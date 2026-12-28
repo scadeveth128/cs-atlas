@@ -11,7 +11,7 @@ import {world,projectPoint} from './dist/space-graph.mjs';
 import {runnable} from './dist/runnable.mjs';
 import {mergeRecords,encodeRecords} from './dist/records.mjs';
 const bank=allPractices(lessons),topics=nodes.filter(n=>n.kind==='topic');
-assert.equal(topics.length,138);assert.equal(completeIds.length,145);assert(topics.every(n=>lessons[n.id]));
+assert.equal(topics.length,138);assert.equal(completeIds.length,146);assert(topics.every(n=>lessons[n.id]));
 for(const key of Object.keys(paths)){const order=orderPath(key),seen=new Set();for(const id of order){assert(lessons[id],id);assert(prerequisites(id).every(x=>seen.has(x)),id);assert.equal(nextLesson(key,seen),id);seen.add(id)}assert.equal(nextLesson(key,seen),null)}
 for(const [id,q] of Object.entries(bank)){assert(lessons[q.lesson]);assert(q.correct>=0&&q.correct<q.options.length);assert(q.explanation);if(q.why)assert.equal(q.why.length,q.options.length)}
 for(const g of glossary)assert(lessons[g.target],g.target);

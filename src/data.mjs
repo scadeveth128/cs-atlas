@@ -192,7 +192,7 @@ export const labCategories=[
  {name:'递归',items:[['recursion','递归与调用栈']]},
  {name:'分治',items:[['merge','归并排序']]},
  {name:'贪心',items:[['greedy','区间调度']]},
- {name:'动态规划',items:[['dp','爬楼梯（动态规划）']]},
+ {name:'动态规划',items:[['dp','爬楼梯（动态规划）'],['knapsack','0/1 背包']]},
  {name:'搜索',items:[['bfs','广度优先搜索'],['dfs','深度优先搜索']]},
  {name:'图算法',items:[['shortest','Dijkstra 最短路径'],['mst','最小生成树']]},
  {name:'排序',items:[['bubble','冒泡排序'],['insertion','插入排序'],['selection','选择排序'],['quick','快速排序'],['heap','堆排序']]}

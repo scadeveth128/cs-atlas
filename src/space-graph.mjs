@@ -1,6 +1,11 @@
 import {nodes,edges,domains,byId,domainById,children} from './data.mjs';
 // World coordinates are three-dimensional and persistent: yaw/pitch transform and perspective
 // projection, depth-sorted drawing and hit testing. No GPU or remote package required.
+export function rotateDrag(c,dx,dy,flipX=false,flipY=false){
+ // Near points have negative z. Positive yaw would send them left.
+ c.yaw+=dx*(flipX?1:-1)*.007;
+ c.pitch=Math.max(-1.5,Math.min(1.5,c.pitch+dy*(flipY?-1:1)*.007));
+}
 const V=(x,y,z)=>({x,y,z}), plus=(a,b)=>V(a.x+b.x,a.y+b.y,a.z+b.z);
 export const world=new Map([['atlas',V(0,0,0)]]);
 domains.forEach((d,i)=>{
@@ -82,7 +87,7 @@ export function createSpaceGraph(canvas,{select,study,details}){
   if(pointers.size===2){let after=dist();if(before>0)zoom(after/before);camera.panX+=(p.x-old.x)/2;camera.panY+=(p.y-old.y)/2;draw();return}
   if(!drag)return;const dx=p.x-old.x,dy=p.y-old.y;
   if(Math.hypot(p.x-drag.start.x,p.y-drag.start.y)>5)drag.moved=true;
-  if(drag.moved){if(drag.pan){camera.panX+=dx;camera.panY+=dy}else{camera.yaw+=dx*.007;camera.pitch=Math.max(-1.5,Math.min(1.5,camera.pitch+dy*.007))}draw()}
+  if(drag.moved){if(drag.pan){camera.panX+=dx;camera.panY+=dy}else{rotateDrag(camera,dx,dy,canvas.dataset.flipX==='true',canvas.dataset.flipY==='true')}draw()}
  });
  canvas.addEventListener('pointerup',e=>{const p=pos(e);pointers.delete(e.pointerId);if(drag&&!drag.moved&&pointers.size===0){const id=pick(p.x,p.y);if(id){select(id)}}if(!pointers.size)drag=null});
  canvas.addEventListener('dblclick',e=>{const p=pos(e),id=pick(p.x,p.y);if(id&&byId[id].kind==='topic')study(id);else if(id)focus(id)});

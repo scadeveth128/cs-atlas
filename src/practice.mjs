@@ -73,7 +73,13 @@ A('网速80 Mbit/s，理想换算约多少 MB/s（同一十进制前缀）？',[
 };
 import {checks,why32,revised} from './textbook/checks.mjs';
 Object.assign(practice,addedPractice,checks);
+import {questions33} from './textbook/questions33.mjs';
 Object.assign(primaryFeedback,why32);
+primaryFeedback.greedy=["最晚开始适用于从后向前安排。这里选完只往后接，会错过前面的场次。","短区间可能跨越两场的分界线。","正向扫描时最早结束可替换最优方案的第一场。"];
+for(const [id,[why,trace,transfer]] of Object.entries(questions33)){
+ primaryFeedback[id]=why.split('|');
+ practice[id]=[trace,transfer].map(([q,opts,key,notes,link],i)=>(i?A:C)(q,opts.split('|'),key,notes.split('|'),link));
+}
 export const currentQuizIds=id=>[id,...(practice[id]||[]).map((_,i)=>id+(i===0&&revised[id]?'~trace32':'~'+(i+1)))];
 export function allPractices(lessons){
  const result={};

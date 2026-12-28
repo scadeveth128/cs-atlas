@@ -1,3 +1,5 @@
+import {avlModel,renderAvl} from './avl.mjs';
+import {sortModels,sortVisual} from './sorts.mjs';
 import {v31Simulators,renderV31,pointerAddresses,pointerTarget} from './simulators-v31.mjs';
 import {v3Simulators,renderV3} from './simulators-v3.mjs';
 import {extraSimulators,renderExtra} from './simulators-extra.mjs';
@@ -8,7 +10,9 @@ const field=(key,label,value,placeholder='')=>({key,label,value,placeholder});
 const number=(s,min,max,name)=>{if(String(s).trim()===''||!Number.isInteger(Number(s))||Number(s)<min||Number(s)>max)throw Error(name+'必须是 '+min+' 至 '+max+' 的整数');return Number(s)};
 const list=(s,min=-99,max=99,limit=14)=>{const a=String(s).trim().split(/[,，\s]+/).filter(Boolean).map(x=>number(x,min,max,'元素'));if(!a.length||a.length>limit)throw Error('请输入 1–'+limit+' 个整数（逗号分隔）');return a};
 const sorted=a=>{if(a.some((x,i)=>i>0&&x<a[i-1]))throw Error('请输入非降序数组');return a};
+import {models33,visual33} from './simulators33.mjs';
 export const simulators={
+ avl:avlModel,...models33,...sortModels,
  ...extraSimulators,
  ...v3Simulators,
  ...v31Simulators,
@@ -100,6 +104,9 @@ function arrayView(s,mode){
  return '<div class="array-grid '+(a.length>15?'compact-array':'')+'">'+items+'</div>';
 }
 export function renderVisual(id,s){
+ if(id==='avl')return renderAvl(s);
+ if(sortModels[id])return sortVisual(id,s);
+ if(models33[id])return visual33(id,s);
  const v31=renderV31(id,s);if(v31)return v31;
  const v3=renderV3(id,s);if(v3)return v3;
  const extra=renderExtra(id,s);if(extra!==null)return extra;

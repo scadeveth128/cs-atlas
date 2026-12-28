@@ -13,9 +13,10 @@ try{
   const id=name.slice(0,-4),exe=join(tmp,id+(process.platform==='win32'?'.exe':''));
   const compiled=spawnSync(compiler,['-std=c++17','-Wall','-Wextra','-pedantic','-Werror','examples/'+name,'-o',exe],{encoding:'utf8',timeout:20000});
   assert.equal(compiled.status,0,id+': '+(compiled.error||compiled.stderr));
-  const run=spawnSync(exe,[],{encoding:'utf8',timeout:5000,input:id==='dp'?'6\n':''});
+  const run=spawnSync(exe,[],{encoding:'utf8',timeout:5000,input:id==='knapsack'?textbook.knapsack.program.input:id==='dp'?'6\n':''});
   assert.equal(run.status,0,id+': '+(run.error||run.stderr));
   if(textbook[id]?.program)assert.equal(norm(run.stdout),norm(textbook[id].program.output),id+' output');
+  if(id==='knapsack')for(const [input,expected] of [['0 5','0'],['1 0 1 3','0'],['1 4 2 3','3'],['2 5 2 3 3 4','7'],['2 3 3 5 3 8','8']])assert.equal(spawnSync(exe,[],{encoding:'utf8',input}).stdout.trim(),expected);
   if(id==='dp'){
    for(const [input,expected] of [['0\n','1'],['1\n','1'],['3\n','3'],['40\n','165580141']]){
     const r=spawnSync(exe,[],{encoding:'utf8',input,timeout:5000});
